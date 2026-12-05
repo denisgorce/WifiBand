@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'com.wifiband.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wifiband.app"
+        minSdk 24
+        // Volontairement 28 : seul niveau qui autorise encore une appli
+        // (non systeme) a creer un profil Wi-Fi verrouille sur un BSSID.
+        targetSdk 28
+        versionCode runNumber
+        versionName "1.0." + runNumber
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
